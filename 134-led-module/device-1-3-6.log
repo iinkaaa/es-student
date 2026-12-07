@@ -1,0 +1,19 @@
+задание: 1.3.6
+проект: 134-led-module
+устройство: 2e8a:000a
+серийный номер: E6614103E72D5D30
+порт: COM7
+начало: 2026-12-07T22:47:46
+   0.000 --> v
+   0.008 <-- dbg main:73 got v
+   0.011 <-- device: es-led-module 1.0.0, built Dec  7 2026 22:35:57, log level 3
+   1.023 --> e
+   1.078 <-- dbg main:73 got e
+   1.078 <-- inf handle_command:22 led on
+   2.095 --> d
+   2.109 <-- dbg main:73 got d
+   2.110 <-- inf handle_command:27 led off
+   3.119 --> q
+   3.129 <-- dbg main:73 got q
+   3.139 <-- err handle_command:39 unknown command: q
+итог: отправлено команд 4
