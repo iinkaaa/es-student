@@ -1,0 +1,18 @@
+задание: 1.3.2
+проект: 131-hello-usb
+устройство: 2e8a:000a
+серийный номер: E6614103E72D5D30
+порт: COM7
+начало: 2026-12-07T21:48:08
+   0.740 <-- Hello, world!
+   1.753 <-- Hello, world!
+   2.739 <-- Hello, world!
+   3.740 <-- Hello, world!
+   4.739 <-- Hello, world!
+   5.740 <-- Hello, world!
+   6.739 <-- Hello, world!
+   7.740 <-- Hello, world!
+   8.740 <-- Hello, world!
+   9.739 <-- Hello, world!
+  10.739 <-- Hello, world!
+итог: принято строк 11 за 10.0 с
