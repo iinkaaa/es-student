@@ -6,6 +6,11 @@
 #include "pico/stdlib.h"
 #include "command.h"
 #include "device.h"
+#include "led.h"
+#include "hardware/gpio.h"
+
+#define VECTOR_TABLE 0x10000100
+#define GPIO_IN 0xd0000004
 
 extern char __flash_binary_start;
 extern char __flash_binary_end;
@@ -186,3 +191,25 @@ void fw_info(void)
 
     free(heap_variable);
 }
+
+void boot_info(void)
+{
+    const uint32_t *vectors = (const uint32_t *)VECTOR_TABLE;
+
+    uint32_t stack_top = vectors[0];
+    uint32_t reset_handler = vectors[1];
+
+    volatile uint32_t *gpio_in = (volatile uint32_t *)GPIO_IN;
+
+    uint32_t level = (*gpio_in >> led_pin()) & 1u;
+
+    printf("vector table   0x%08x\n", (unsigned)VECTOR_TABLE);
+    printf("  stack top    0x%08x\n", (unsigned)stack_top);
+    printf("  reset        0x%08x\n", (unsigned)reset_handler);
+    printf("  reset (even) 0x%08x\n", (unsigned)(reset_handler & ~1u));
+
+    printf("gpio in        0x%08x\n", (unsigned)GPIO_IN);
+    printf("  led bit      %u\n", (unsigned)level);
+    printf("  gpio_get     %u\n", (unsigned)gpio_get(led_pin()));
+}
+
