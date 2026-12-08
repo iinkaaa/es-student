@@ -1,0 +1,26 @@
+задание: 2.2.1
+проект: 221-command-time
+устройство: 2e8a:000a
+серийный номер: E6614103E72D5D30
+порт: COM7
+начало: 2026-12-08T10:29:14
+   0.000 --> clk_info
+   0.163 <-- clk_info
+   0.164 <-- dbg read_line:128 got clk_info
+   0.164 <-- signal     set_khz measured_khz
+   0.165 <-- clk_ref      12000        12001
+   0.166 <-- clk_sys     125000       125000
+   0.167 <-- clk_peri    125000       125001
+   0.168 <-- clk_usb      48000        48000
+   0.169 <-- clk_adc      48000        48000
+   0.170 <-- rosc             -         5236
+   2.046 --> info
+   2.131 <-- info
+   2.133 <-- dbg read_line:128 got info
+   2.134 <-- project: 221-command-time
+   2.136 <-- repo: https://github.com/iinkaaa/es-student
+   2.139 <-- board: pico
+   2.140 <-- serial: E6614103E72D5D30
+   2.143 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   2.144 <-- pico-sdk: 2.3.0
+итог: отправлено команд 2, принято строк 17
