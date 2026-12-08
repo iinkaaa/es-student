@@ -3,24 +3,24 @@
 устройство: 2e8a:000a
 серийный номер: E6614103E72D5D30
 порт: COM7
-начало: 2026-12-08T10:29:14
+начало: 2026-12-08T11:19:07
    0.000 --> clk_info
-   0.163 <-- clk_info
-   0.164 <-- dbg read_line:128 got clk_info
-   0.164 <-- signal     set_khz measured_khz
-   0.165 <-- clk_ref      12000        12001
-   0.166 <-- clk_sys     125000       125000
-   0.167 <-- clk_peri    125000       125001
-   0.168 <-- clk_usb      48000        48000
-   0.169 <-- clk_adc      48000        48000
-   0.170 <-- rosc             -         5236
-   2.046 --> info
-   2.131 <-- info
-   2.133 <-- dbg read_line:128 got info
-   2.134 <-- project: 221-command-time
-   2.136 <-- repo: https://github.com/iinkaaa/es-student
-   2.139 <-- board: pico
-   2.140 <-- serial: E6614103E72D5D30
-   2.143 <-- chip: manufacturer 0x927, part 0x0002, revision 2
-   2.144 <-- pico-sdk: 2.3.0
+   0.001 <-- clk_info
+   0.002 <-- dbg read_line:183 got clk_info
+   0.003 <-- signal     set_khz measured_khz
+   0.004 <-- clk_ref      12000        12001
+   0.004 <-- clk_sys     125000       125000
+   0.005 <-- clk_peri     48000        48000
+   0.006 <-- clk_usb      48000        48000
+   0.007 <-- clk_adc      48000        48000
+   0.008 <-- rosc             -         5232
+   2.080 --> info
+   2.080 <-- info
+   2.081 <-- dbg read_line:183 got info
+   2.081 <-- project: 221-command-time
+   2.082 <-- repo: https://github.com/iinkaaa/es-student
+   2.083 <-- board: pico
+   2.083 <-- serial: E6614103E72D5D30
+   2.084 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   2.084 <-- pico-sdk: 2.3.0
 итог: отправлено команд 2, принято строк 17
