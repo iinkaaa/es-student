@@ -12,10 +12,9 @@
 #include "profiling.h"
 #include "led-task.h"
 #include "button-task.h"
+#include "pi-task.h"
 
 #define CALC_PI_TERMS 1000000
-
-static volatile double pi_result;
 
 typedef struct
 {
@@ -54,18 +53,60 @@ static bool parse_u32(const char *text, uint32_t *value)
     return true;
 }
 
-static double calc_pi(uint32_t terms)
+static void cmd_pi_start(const command_t *command)
 {
-    double sum = 0.0;
-    double sign = 1.0;
+    uint32_t terms = CALC_PI_TERMS;
 
-    for (uint32_t k = 0; k < terms; k++)
-    {
-        sum += sign / (2.0 * k + 1.0);
-        sign = -sign;
+    if (command->argc > 1) {
+        printf("error: usage pi_start [terms]\n");
+        return;
     }
 
-    return sum * 4.0;
+    if (command->argc == 1) {
+        if (!parse_u32(command->argv[0], &terms)) {
+            printf("error: usage pi_start [terms]\n");
+            return;
+        }
+    }
+
+    if (terms == 0) {
+        printf("error: terms must be greater than zero\n");
+        return;
+    }
+
+    if (!pi_task_start(terms)) {
+        printf("error: pi is busy\n");
+        return;
+    }
+
+    printf("pi: started, %u terms\n", (unsigned)terms);
+}
+
+static void cmd_pi(const command_t *command)
+{
+    if (command->argc != 0) {
+        printf("error: usage pi\n");
+        return;
+    }
+
+    double result;
+    uint64_t time_ms;
+
+    switch (pi_task_get_result(&result, &time_ms)) {
+    case PI_STATE_NOT_STARTED:
+        printf("pi: not started\n");
+        break;
+
+    case PI_STATE_RUNNING:
+        printf("pi: running\n");
+        break;
+
+    case PI_STATE_READY:
+        printf("pi: %.9f in %llu ms\n",
+               result,
+               (unsigned long long)time_ms);
+        break;
+    }
 }
 
 static void cmd_info(const command_t *command)
@@ -89,42 +130,6 @@ static void cmd_uptime(const command_t *command)
 
     printf("uptime: %llu ms\n",
            (unsigned long long)(time_us_64() / 1000));
-}
-
-static void cmd_calc_pi(const command_t *command)
-{
-    uint32_t terms = CALC_PI_TERMS;
-
-    if (command->argc > 1)
-    {
-        printf("error: usage calc_pi [terms]\n");
-        return;
-    }
-
-    if (command->argc == 1)
-    {
-        if (!parse_u32(command->argv[0], &terms))
-        {
-            printf("error: usage calc_pi [terms]\n");
-            return;
-        }
-    }
-
-    if (terms == 0)
-    {
-        printf("error: terms must be greater than zero\n");
-        return;
-    }
-
-    uint64_t start_us = time_us_64();
-
-    pi_result = calc_pi(terms);
-
-    uint64_t spent_us = time_us_64() - start_us;
-
-    printf("pi: %.9f\n", pi_result);
-    printf("time: %llu ms\n",
-           (unsigned long long)(spent_us / 1000));
 }
 
 static void cmd_main_time_exec(const command_t *command)
@@ -250,7 +255,8 @@ static void cmd_button(const command_t *command)
 static const api_command_t commands[] = {
     { "info", "device passport", cmd_info },
     { "uptime", "time since reset", cmd_uptime },
-    { "calc_pi", "calculate pi: calc_pi [terms]", cmd_calc_pi },
+    { "pi_start", "start pi calculation: pi_start [terms]", cmd_pi_start },
+    { "pi", "pi calculation result", cmd_pi },
     { "main_time_exec", "superloop iteration: average and maximum", cmd_main_time_exec },
     { "main_time_reset", "reset maximum iteration", cmd_main_time_reset },
     { "led_enable", "turn LED on", cmd_led_enable },
