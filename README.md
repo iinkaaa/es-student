@@ -1,2 +1,4 @@
 # es-student
 Задания курса «Встраиваемые системы» от ant-lab
+
+![](https://github.com/iinkaaa/es-student/actions/workflows/check-2-2-1.yml/badge.svg)
